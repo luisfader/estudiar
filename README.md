@@ -1,27 +1,35 @@
 # Estudiar · 10 класс
 
-Página de práctica estilo Duolingo para **Matemáticas, Biología y Química** según el programa ruso de 10.º grado (ФГОС).
+Práctica estilo Duolingo de **Matemática, Biología y Química** según el programa ruso de 10.º año (ФГОС).
+Toda la página está en **español (Argentina)** y en **ruso**; se cambia con el botón ES / RU.
 
-**Abrir:** `index.html` en el navegador (funciona sin servidor) o desde GitHub Pages.
+**Abrir:** <https://luisfader.github.io/estudiar/> (con GitHub Pages activado) o `index.html` en el navegador.
 
 ## Qué hay
-- **24 temas** (9 de matemáticas, 7 de biología, 8 de química orgánica), cada uno con chuleta (шпаргалка).
-- **Lección mixta** (12 ejercicios): opciones, verdadero/falso, unir parejas y respuestas escritas.
-- **✍️ Práctica escrita**: solo ejercicios donde escribes la respuesta. La mayoría salen de generadores con números aleatorios, así que nunca se acaban.
-- Los errores se repiten al final de la lección, con explicación paso a paso.
-- XP, racha de días y coronas por tema (se guardan en el navegador).
+- **24 temas** (9 de matemática, 7 de biología, 8 de química orgánica), cada uno con su **machete** (шпаргалка).
+- **Lección** (12 ejercicios): opciones, verdadero/falso, unir parejas y respuestas escritas.
+- **✍️ Práctica escrita**: solo ejercicios donde se escribe la respuesta. Casi todos se generan con números al azar, así que nunca se acaban.
+- Los errores se repiten al final de la lección, con la explicación paso a paso.
+- XP, racha de días y coronas por tema.
+
+## Cuentas y panel del padre
+- **vasiaf** practica; **luisf** ve un panel con XP, racha, actividad de los últimos 14 días, temas para reforzar,
+  cada lección con sus errores y el avance por tema.
+- Necesita un proyecto gratuito de Firebase: seguí [CONFIGURAR-FIREBASE.md](CONFIGURAR-FIREBASE.md).
+  Las contraseñas se eligen en la consola de Firebase y no se guardan en este repositorio.
+- Mientras `js/config.js` no tenga la configuración, la página funciona sin login y guarda el progreso en el navegador.
 
 ## Cómo escribir respuestas
 - Números: `2,5` · `-3/4` · `√3/2` · `2π/3` (hay teclado con π y √)
 - ADN/ARN: `ATG-GCC` o en cirílico `АТГ-ГЦЦ`
-- Fórmulas: `C2H5OH` (mayúsculas o minúsculas, latino o cirílico)
+- Fórmulas: `C2H5OH` (mayúsculas o minúsculas, letras latinas o cirílicas)
 
-## Añadir ejercicios
-Edita `js/data/*.js`. Formatos:
+## Agregar ejercicios
+Editá `js/data/*.js`. Cada texto va en los dos idiomas con `L('español', 'русский')`:
 ```js
-C('Pregunta', ['correcta', 'falsa 1', 'falsa 2'], 'explicación')   // opciones (la 1.ª es la correcta)
-TF('Afirmación', true, 'explicación')                              // verdadero / falso
-IN('Pregunta', 42, { e: 'explicación' })                           // respuesta escrita
-PR('Une…', [['izq', 'der'], ...])                                  // parejas
+C(L('Pregunta', 'Вопрос'), [L('correcta', 'верно'), L('falsa', 'неверно')], L('explicación', 'пояснение')) // la 1.ª opción es la correcta
+TF(L('Afirmación', 'Утверждение'), true)
+IN(L('Pregunta', 'Вопрос'), 42, { e: 'explicación' })
+PR(L('Uní…', 'Соедините…'), [['izq', 'der'], ...])
 ```
-y en `gen:` funciones que devuelven un ejercicio con números aleatorios.
+Las fórmulas sin palabras pueden ir como texto simple. En `gen:` van funciones que devuelven un ejercicio con números al azar.

@@ -141,5 +141,24 @@ function IN(q, a, opt = {}) {
   return o;
 }
 
+// ===== Idiomas: español (Argentina) y ruso =====
+// L('texto en español', 'текст по-русски'). Los textos sin palabras (fórmulas, números) van como string simple.
+const L = (es, ru) => ({ es, ru });
+let LANG = 'es';
+function setLang(l) { LANG = l === 'ru' ? 'ru' : 'es'; }
+function tx(v, lang) {
+  if (v && typeof v === 'object' && 'es' in v) return v[lang || LANG] ?? v.es;
+  return v;
+}
+
+// Plural ruso: plRu(21, 'молекула', 'молекулы', 'молекул') → '21 молекула'
+function plRu(n, f1, f2, f5) {
+  const a = Math.abs(n) % 100, b = a % 10;
+  const w = a > 10 && a < 20 ? f5 : b === 1 ? f1 : b >= 2 && b <= 4 ? f2 : f5;
+  return `${n} ${w}`;
+}
+// Genitivo tras «из»: из 21 аминокислоты / из 25 аминокислот
+const izRu = (n, g1, gN) => `${n} ${Math.abs(n) % 10 === 1 && Math.abs(n) % 100 !== 11 ? g1 : gN}`;
+
 const TEMAS = [];
 function tema(t) { TEMAS.push(t); }
